@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HobbyChat - Real-time chat for hobby groups">
+    <title>HobbyChat - Real-Time Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="bg-gradient"></div>
+        <div class="bg-particles"><div class="particle"></div><div class="particle"></div><div class="particle"></div></div>
+        
+        <!-- Login Screen -->
+        <section id="login-screen" class="screen active">
+            <div class="login-container glass-card">
+                <div class="logo-container">
+                    <div class="logo-icon">💬</div>
+                    <h1 class="logo-text">HobbyChat</h1>
+                    <p class="logo-tagline">Connect. Chat. Have Fun!</p>
+                </div>
+                <form id="login-form" class="login-form">
+                    <div class="input-group">
+                        <label for="username-input">Choose your username</label>
+                        <input type="text" id="username-input" placeholder="Enter username" maxlength="20" autocomplete="off" required>
+                        <span class="input-hint">Letters, numbers, underscores only (max 20)</span>
+                    </div>
+                    <button type="submit" id="join-btn" class="btn btn-primary">Join Chat →</button>
+                </form>
+                <div id="login-error" class="error-message hidden"></div>
+                <div class="user-counter"><span id="user-count">0</span>/5 users online</div>
+            </div>
+        </section>
+        
+        <!-- Main Screen -->
+        <section id="main-screen" class="screen">
+            <div class="main-layout">
+                <aside class="sidebar glass-card">
+                    <div class="sidebar-header">
+                        <div class="current-user">
+                            <div class="user-avatar"><span id="current-user-initial"></span></div>
+                            <div class="user-info">
+                                <span id="current-username" class="username"></span>
+                                <span class="user-status"><span class="status-dot online"></span>Online</span>
+                            </div>
+                        </div>
+                        <button id="logout-btn" class="btn btn-icon" title="Logout">🚪</button>
+                    </div>
+                    <div class="users-section">
+                        <h3 class="section-title">👥 Online Users</h3>
+                        <ul id="users-list" class="users-list"></ul>
+                        <div id="no-users" class="no-users"><p>No other users online</p></div>
+                    </div>
+                </aside>
+                
+                <main class="chat-area glass-card">
+                    <div id="chat-welcome" class="chat-welcome">
+                        <h2>Welcome to HobbyChat!</h2>
+                        <p>Select a user to start chatting</p>
+                    </div>
+                    <div id="chat-active" class="chat-active hidden">
+                        <header class="chat-header">
+                            <div class="chat-partner-info">
+                                <div class="partner-avatar"><span id="partner-initial"></span></div>
+                                <span id="partner-name" class="partner-name"></span>
+                            </div>
+                            <button id="end-chat-btn" class="btn btn-danger">✕ End Chat</button>
+                        </header>
+                        <div id="messages-container" class="messages-container"></div>
+                        <form id="message-form" class="message-form">
+                            <input type="text" id="message-input" placeholder="Type a message..." maxlength="500" autocomplete="off">
+                            <button type="submit" class="btn btn-send">Send</button>
+                        </form>
+                    </div>
+                    <div id="chat-pending" class="chat-pending hidden">
+                        <div class="pending-animation"><div class="pending-ring"></div></div>
+                        <p>Waiting for <span id="pending-username"></span> to accept...</p>
+                    </div>
+                </main>
+            </div>
+        </section>
+        
+        <!-- Request Modal -->
+        <div id="request-modal" class="modal hidden">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content glass-card">
+                <h2>💬 Chat Request</h2>
+                <p><span id="requester-name" class="highlight"></span> wants to chat!</p>
+                <div class="modal-actions">
+                    <button id="reject-request-btn" class="btn btn-secondary">Decline</button>
+                    <button id="accept-request-btn" class="btn btn-primary">Accept</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="toast" class="toast hidden"><span class="toast-message"></span></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
