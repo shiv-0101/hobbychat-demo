@@ -1,0 +1,16 @@
+{
+  "name": "hobbychat",
+  "version": "1.0.0",
+  "description": "Real-Time Chat App for 5 Users Max",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["websocket", "chat", "realtime"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}
